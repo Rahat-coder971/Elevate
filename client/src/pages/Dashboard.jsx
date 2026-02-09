@@ -189,10 +189,7 @@ export default function Dashboard() {
                   </div>
 
                   {/* Book Button */}
-                  <Link 
-  to="/mentors" 
-  className="w-full h-20 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white rounded-4xl font-black text-2xl shadow-2xl hover:shadow-emerald-500/50 hover:scale-[1.05] transition-all duration-500 border-4 border-emerald-500/30 group-hover:ring-8 ring-emerald-500/20 flex items-center justify-center gap-4"
->
+                  <Link to="/mentors" className="w-full h-20 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white rounded-4xl font-black text-2xl shadow-2xl hover:shadow-emerald-500/50 hover:scale-[1.05] ring-4 ring-transparent hover:ring-emerald-500/20 flex items-center justify-center gap-4 group transition-all duration-300">
   <Clock className="w-8 h-8 group-hover:rotate-12 transition-transform" />
   <span>Book Session Now</span>
 </Link>

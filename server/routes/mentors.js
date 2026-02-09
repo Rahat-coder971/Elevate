@@ -13,7 +13,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST create mentor
+// POST create mentor (admin/mentor signup)
 router.post('/', async (req, res) => {
   try {
     const mentor = new Mentor(req.body);
@@ -24,14 +24,26 @@ router.post('/', async (req, res) => {
   }
 });
 
-// POST book slot
+// POST book slot (check availability)
 router.post('/:mentorId/book', async (req, res) => {
   try {
     const { start, end, menteeEmail, notes } = req.body;
+    const slotStart = new Date(start);
+    const slotEnd = new Date(end);
+    
+    // Check availability (simple: no overlapping bookings)
+    const mentor = await Mentor.findById(req.params.mentorId).populate('bookings');
+    const conflict = mentor.bookings.some(b => {
+      const bStart = new Date(b.slot.start);
+      const bEnd = new Date(b.slot.end);
+      return slotStart < bEnd && slotEnd > bStart;
+    });
+    if (conflict) return res.status(400).json({ error: 'Slot unavailable' });
+    
     const booking = new Booking({ 
       mentor: req.params.mentorId, 
       menteeEmail, 
-      slot: { start: new Date(start), end: new Date(end) }, 
+      slot: { start: slotStart, end: slotEnd }, 
       notes 
     });
     await booking.save();
